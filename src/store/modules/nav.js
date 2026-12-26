@@ -1,8 +1,8 @@
 const defaultNavItems = () => ([
-  { name: 'todo', open: true },
-  { name: 'camera', open: true },
-  { name: 'layers', open: true },
-  { name: 'weather', open: true },
+  { name: 'todo', open: false },
+  { name: 'camera', open: false },
+  { name: 'layers', open: false },
+  { name: 'weather', open: false },
   { name: 'theme', open: true },
   { name: 'traffic', open: false },
   { name: 'settings', open: true },
