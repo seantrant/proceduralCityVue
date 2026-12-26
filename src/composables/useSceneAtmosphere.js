@@ -1,4 +1,5 @@
 import * as Three from 'three';
+import { getTheme } from '@/utils/theme';
 
 export function disposeSkyBackgroundTexture(vm) {
   if (vm.skyBackgroundTexture && typeof vm.skyBackgroundTexture.dispose === 'function') {
@@ -67,13 +68,9 @@ export function ensureSkyDome(vm, topHex, bottomHex) {
 
 export function applyAtmosphere(vm) {
   if (!vm.scene || !vm.renderer) return;
-  const preset = (vm.atmosphere && vm.atmosphere.preset) === 'dusk' ? 'dusk' : 'night';
-  const palette = preset === 'dusk'
-    ? { topHex: '#f29e73', bottomHex: '#3a445e', fogHex: '#6a5d72' }
-    : { topHex: '#0b1026', bottomHex: '#02040a', fogHex: '#0d1226' };
-  const { topHex } = palette;
-  const { bottomHex } = palette;
-  const fogColor = new Three.Color(palette.fogHex);
+  const theme = getTheme(vm.atmosphere && vm.atmosphere.preset);
+  const { top: topHex, bottom: bottomHex, fog: fogHex } = theme.sky;
+  const fogColor = new Three.Color(fogHex);
   const fogEnabled = !!(vm.atmosphere && vm.atmosphere.fogEnabled);
   const rawDensity = Number(vm.atmosphere && vm.atmosphere.fogDensity);
   const fogDensity = Number.isFinite(rawDensity) ? Math.max(0, Math.min(0.01, rawDensity)) : 0.0007;

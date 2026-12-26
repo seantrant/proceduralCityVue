@@ -33,6 +33,9 @@
       <li @click="openNav('weather')">
         <i class="fa fa-cloud" />
       </li>
+      <li @click="openNav('theme')">
+        <i class="fa fa-palette" />
+      </li>
       <li @click="openNav('traffic')">
         <i class="fa fa-car" />
       </li>

@@ -47,6 +47,12 @@ const sharedDimWindowMaterial = markSkipDispose(new Three.MeshBasicMaterial({
 }));
 const sharedEdgeMaterial = markSkipDispose(new Three.LineBasicMaterial({ color: 0xffffff }));
 
+export function applyDecorationTheme(colors = {}) {
+  const { windowLit, windowDim } = colors;
+  if (windowLit != null) sharedLitWindowMaterial.color.set(windowLit);
+  if (windowDim != null) sharedDimWindowMaterial.color.set(windowDim);
+}
+
 function createSeededRandom(seed) {
   if (typeof seed === 'function') return seed;
   if (seed == null) return Math.random;
@@ -277,5 +283,6 @@ export default {
   shouldSkipDispose,
   addEdges,
   addWindows,
+  applyDecorationTheme,
   getRoofLightAnchors,
 };

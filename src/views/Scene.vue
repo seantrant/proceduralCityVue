@@ -6,6 +6,7 @@
     <appTraffic />
     <appSettings />
     <appWeather />
+    <appTheme />
     <div
       v-if="pointerLocked"
       class="fps-hint"
@@ -30,6 +31,7 @@ import appLayers from '@/components/layers';
 import appTraffic from '@/components/traffic/traffic.vue';
 import appSettings from '@/components/settings/settings.vue';
 import appWeather from '@/components/weather.vue';
+import appTheme from '@/components/theme.vue';
 import GridSetup from '@/utils/gridSetup.js';
 import { SKIP_DISPOSE_FLAG } from '@/utils/buildingDecorations';
 import {
@@ -68,6 +70,7 @@ export default {
     appTraffic,
     appSettings,
     appWeather,
+    appTheme,
   },
   data() {
     return {

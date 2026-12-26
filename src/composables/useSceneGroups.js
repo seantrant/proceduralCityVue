@@ -2,7 +2,7 @@ import * as Three from 'three';
 import { markRaw } from 'vue';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { createBillboardInstancedMesh } from '@/utils/billboardShader';
-import { generateRandomBuilding, disposeBuildingGroup } from '@/utils/buildingShapes';
+import { generateRandomBuilding, disposeBuildingGroup, applyBuildingTheme } from '@/utils/buildingShapes';
 
 const ROAD_BASE_Y = 0.106;
 const ROAD_LINE_Y = 0.112;
@@ -69,13 +69,14 @@ export function setGroupVisibility(scene, drawOnScene) {
 }
 
 export function rebuildGridLayout({
-  scene, arrayOfGrids, spacing, halfExtent, disposeObject,
+  scene, arrayOfGrids, spacing, halfExtent, disposeObject, theme,
 }) {
   const gridGroup = ensureNamedGroup(scene, 'gridGroup', disposeObject);
   const height = 0.01;
   const tileGeometry = new Three.BoxGeometry(spacing, height, spacing);
-  const buildingMaterial = new Three.MeshBasicMaterial({ color: 0x121212, wireframe: false });
-  const junctionMaterial = new Three.MeshBasicMaterial({ color: 0x121212, wireframe: false });
+  const gridHex = (theme && theme.grid) || 0x121212;
+  const buildingMaterial = new Three.MeshBasicMaterial({ color: gridHex, wireframe: false });
+  const junctionMaterial = new Three.MeshBasicMaterial({ color: gridHex, wireframe: false });
   const dummy = new Three.Object3D();
   const buildings = [];
   const junctions = [];
@@ -114,14 +115,14 @@ export function rebuildGridLayout({
 }
 
 export function rebuildRoads({
-  scene, arrayOfGrids, spacing, halfExtent, disposeObject,
+  scene, arrayOfGrids, spacing, halfExtent, disposeObject, theme,
 }) {
   const roadGroup = ensureNamedGroup(scene, 'roadGroup', disposeObject);
   // initialize userData container and clear any previous centrelines
   roadGroup.userData = roadGroup.userData || {};
   roadGroup.userData.centerSegments = [];
-  const roadMaterial = new Three.MeshBasicMaterial({ color: 0x121212, wireframe: false });
-  const lineMaterial = new Three.LineBasicMaterial({ color: 0xffffff });
+  const roadMaterial = new Three.MeshBasicMaterial({ color: (theme && theme.road) || 0x121212, wireframe: false });
+  const lineMaterial = new Three.LineBasicMaterial({ color: (theme && theme.roadLine) || 0xffffff });
   const baseParts = [];
   const edgeLinePoints = [];
   const centerLinePoints = [];
@@ -344,7 +345,7 @@ function getWorldRoofAnchors(buildingGroup) {
 }
 
 export function rebuildBuildings({
-  scene, arrayOfGrids, spacing, halfExtent, drawOnScene, disposeObject,
+  scene, arrayOfGrids, spacing, halfExtent, drawOnScene, disposeObject, theme,
 }) {
   const buildingGroup = ensureNamedGroup(scene, 'buildingGroup', disposeObject);
   const roofLightGroup = ensureNamedGroup(scene, 'roofLightGroup', disposeObject);
@@ -364,6 +365,8 @@ export function rebuildBuildings({
     && drawOnScene.buildings
     && drawOnScene.roofLights
   );
+  applyBuildingTheme((theme && theme.building) || {});
+
   const buildingRecords = [];
   const dummy = new Three.Object3D();
 
@@ -460,7 +463,7 @@ export function rebuildBuildings({
   const coreMesh = createBillboardInstancedMesh({
     count: totalBeacons,
     map: beaconTexture,
-    color: 0xff3333,
+    color: (theme && theme.beaconCore) || 0xff3333,
     blending: Three.AdditiveBlending,
     depthWrite: false,
     defaultOpacity: 0.98,
@@ -473,7 +476,7 @@ export function rebuildBuildings({
   const haloMesh = createBillboardInstancedMesh({
     count: totalBeacons,
     map: beaconTexture,
-    color: 0xff0000,
+    color: (theme && theme.beaconHalo) || 0xff0000,
     blending: Three.AdditiveBlending,
     depthWrite: false,
     defaultOpacity: 0.55,
@@ -523,7 +526,7 @@ export function rebuildBuildings({
 }
 
 export function rebuildStreetLights({
-  scene, arrayOfGrids, spacing, halfExtent, disposeObject,
+  scene, arrayOfGrids, spacing, halfExtent, disposeObject, theme,
 }) {
   const streetLightGroup = ensureNamedGroup(scene, 'streetLightGroup', disposeObject);
   // remove previous texture if any
@@ -598,7 +601,7 @@ export function rebuildStreetLights({
   const coreMesh = createBillboardInstancedMesh({
     count: positions.length,
     map: lightTexture,
-    color: 0xffffff,
+    color: (theme && theme.streetLight) || 0xffffff,
     blending: Three.AdditiveBlending,
     depthWrite: false,
     defaultOpacity: 0.95,
@@ -611,7 +614,7 @@ export function rebuildStreetLights({
   const haloMesh = createBillboardInstancedMesh({
     count: positions.length,
     map: lightTexture,
-    color: 0xffffff,
+    color: (theme && theme.streetLight) || 0xffffff,
     blending: Three.AdditiveBlending,
     depthWrite: false,
     defaultOpacity: 0.5,
@@ -637,12 +640,12 @@ export function rebuildStreetLights({
 }
 
 export function rebuildFloor({
-  scene, gridSize, spacing, disposeObject,
+  scene, gridSize, spacing, disposeObject, theme,
 }) {
   const floorGroup = ensureNamedGroup(scene, 'floorGroup', disposeObject);
   const width = gridSize * spacing;
   const geometry = new Three.BoxGeometry(width, 0.1, width);
-  const material = new Three.MeshBasicMaterial({ color: 0x000002, wireframe: false });
+  const material = new Three.MeshBasicMaterial({ color: (theme && theme.floor) || 0x000002, wireframe: false });
   const floorMesh = new Three.Mesh(geometry, material);
   floorMesh.position.set(0, 0, 0);
   floorGroup.add(floorMesh);

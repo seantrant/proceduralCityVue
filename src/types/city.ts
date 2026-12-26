@@ -37,7 +37,7 @@ export interface InputConfig {
 }
 
 export interface AtmosphereConfig {
-  preset: 'dusk' | 'night'
+  preset: 'dusk' | 'night' | 'retro'
   fogEnabled: boolean
   fogDensity: number
 }

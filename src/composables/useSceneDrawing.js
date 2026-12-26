@@ -8,6 +8,11 @@ import {
 } from '@/composables/useSceneGroups';
 import { createTraffic } from '@/composables/useTraffic';
 import { createAirTraffic } from '@/composables/useAirTraffic';
+import { getTheme } from '@/utils/theme';
+
+function getSceneTheme(vm) {
+  return getTheme(vm.atmosphere && vm.atmosphere.preset);
+}
 
 export function drawScene(vm, arrayOfGrids) {
   if (vm.drawOnScene.buildings) {
@@ -75,12 +80,14 @@ export function drawGridLayout(vm, arrayOfGrids) {
   const gridSize = (vm.grid && vm.grid.gridSize) || (vm.gridSetup && vm.gridSetup.grid && vm.gridSetup.grid.gridSize) || 8;
   const spacing = (vm.grid && vm.grid.spacing) || 1;
   const halfExtent = ((gridSize - 1) / 2) * spacing;
+  const theme = getSceneTheme(vm);
   rebuildGridLayout({
     scene: vm.scene,
     arrayOfGrids,
     spacing,
     halfExtent,
     disposeObject: vm.disposeObject,
+    theme,
   });
   try {
     rebuildRoads({
@@ -89,6 +96,7 @@ export function drawGridLayout(vm, arrayOfGrids) {
       spacing,
       halfExtent,
       disposeObject: vm.disposeObject,
+      theme,
     });
     try {
       const trafficConfig = (vm.$store && vm.$store.state && vm.$store.state.sceneView && vm.$store.state.sceneView.trafficConfig) || {};
@@ -123,6 +131,7 @@ export function drawGridLayout(vm, arrayOfGrids) {
       spacing,
       halfExtent,
       disposeObject: vm.disposeObject,
+      theme,
     });
   } catch (e) {
     void e;
@@ -134,6 +143,7 @@ export function drawGridBuildings(vm, arrayOfGrids) {
   const gridSize = (vm.grid && vm.grid.gridSize) || (vm.gridSetup && vm.gridSetup.grid && vm.gridSetup.grid.gridSize) || 8;
   const spacing = (vm.grid && vm.grid.spacing) || 1;
   const halfExtent = ((gridSize - 1) / 2) * spacing;
+  const theme = getSceneTheme(vm);
   rebuildBuildings({
     scene: vm.scene,
     arrayOfGrids,
@@ -141,6 +151,7 @@ export function drawGridBuildings(vm, arrayOfGrids) {
     halfExtent,
     drawOnScene: vm.drawOnScene,
     disposeObject: vm.disposeObject,
+    theme,
   });
 }
 
@@ -148,10 +159,12 @@ export function createAndDrawFloor(vm) {
   if (!vm.scene) return;
   const gridSize = (vm.grid && vm.grid.gridSize) || (vm.gridSetup && vm.gridSetup.grid && vm.gridSetup.grid.gridSize) || 8;
   const spacing = (vm.grid && vm.grid.spacing) || 1;
+  const theme = getSceneTheme(vm);
   rebuildFloor({
     scene: vm.scene,
     gridSize,
     spacing,
     disposeObject: vm.disposeObject,
+    theme,
   });
 }

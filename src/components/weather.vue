@@ -8,17 +8,6 @@
       <p>Weather</p>
       <ul class="noselect">
         <li class="panel-row">
-          <span class="panel-key">Preset</span>
-          <select v-model="preset">
-            <option value="dusk">
-              Dusk
-            </option>
-            <option value="night">
-              Night
-            </option>
-          </select>
-        </li>
-        <li class="panel-row">
           <span class="panel-key">Fog</span>
           <input
             v-model="fogEnabled"
@@ -54,7 +43,6 @@ export default {
     const atmosphere = scene.atmosphere || {};
     return {
       isSyncingFromStore: false,
-      preset: (atmosphere.preset === 'dusk' || atmosphere.preset === 'night') ? atmosphere.preset : 'night',
       fogEnabled: !!atmosphere.fogEnabled,
       fogDensity: Number(atmosphere.fogDensity) || 0.0007,
     };
@@ -82,7 +70,6 @@ export default {
       handler(newVal) {
         const next = newVal || {};
         this.isSyncingFromStore = true;
-        this.preset = (next.preset === 'dusk' || next.preset === 'night') ? next.preset : 'night';
         this.fogEnabled = !!next.fogEnabled;
         this.fogDensity = Number(next.fogDensity) || 0.0007;
         this.$nextTick(() => {
@@ -90,11 +77,6 @@ export default {
         });
       },
       deep: true,
-    },
-    preset(newVal) {
-      if (this.isSyncingFromStore) return;
-      const nextPreset = newVal === 'dusk' ? 'dusk' : 'night';
-      this.$store.commit('sceneView/updateAtmosphere', { preset: nextPreset });
     },
     fogEnabled(newVal) {
       if (this.isSyncingFromStore) return;

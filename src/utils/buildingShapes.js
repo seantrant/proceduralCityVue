@@ -7,6 +7,7 @@ import * as Three from 'three';
 import {
   addEdges,
   addWindows,
+  applyDecorationTheme,
   getRoofLightAnchors,
   BUILDING_ROLE_BODY,
   SKIP_DISPOSE_FLAG,
@@ -86,6 +87,13 @@ const bodyMaterial = markSkipDispose(new Three.MeshBasicMaterial({
   wireframe: false,
 }));
 const edgeMaterial = markSkipDispose(new Three.LineBasicMaterial({ color: 0xffffff }));
+
+export function applyBuildingTheme(colors = {}) {
+  const { body, edge, windowLit, windowDim } = colors;
+  if (body != null) bodyMaterial.color.set(body);
+  if (edge != null) edgeMaterial.color.set(edge);
+  applyDecorationTheme({ windowLit, windowDim });
+}
 
 function hashString(value) {
   const text = String(value ?? 'building');

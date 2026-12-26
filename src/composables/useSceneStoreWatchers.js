@@ -47,9 +47,17 @@ export function buildSceneStoreWatchers() {
       deep: true,
     },
     '$store.state.sceneView.atmosphere': {
-      handler(newVal) {
-        this.atmosphere = Object.assign({}, newVal || {});
+      handler(newVal, oldVal) {
+        const next = newVal || {};
+        const prev = oldVal || {};
+        const nextTheme = next.preset || 'night';
+        const prevTheme = prev.preset || 'night';
+        this.atmosphere = Object.assign({}, next);
         this.applyAtmosphere();
+        if (nextTheme !== prevTheme) {
+          // Rebuild the scene so buildings, roads, floor and lights re-read the theme.
+          this.$store.commit('incrementSceneVersion');
+        }
       },
       deep: true,
     },
