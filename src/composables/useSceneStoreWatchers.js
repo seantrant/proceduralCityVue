@@ -1,5 +1,6 @@
 import * as Three from 'three';
 import { markRaw } from 'vue';
+import { buildTrafficPathLines } from '@/composables/useTraffic';
 
 export function buildSceneStoreWatchers() {
   return {
@@ -85,7 +86,6 @@ export function buildSceneStoreWatchers() {
             try {
               const trafficGroup = this.scene.getObjectByName('trafficGroup');
               if (trafficGroup) {
-                const { buildTrafficPathLines } = require('@/composables/useTraffic');
                 buildTrafficPathLines(trafficGroup, this.scene, this.disposeObject, true);
               }
             } catch (e) { void e; }

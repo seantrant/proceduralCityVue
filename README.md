@@ -25,8 +25,13 @@ npm run test
 npm run lint
 ```
 
+### Preview the production build
+```
+npm run preview
+```
+
 ### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+See [Vite Configuration Reference](https://vite.dev/config/).
 
 ## Copilot & prompts
 See `copilot-instructions.md` and `docs/copilot-prompts.md` for Copilot usage, prompts, and the change-explanation template.

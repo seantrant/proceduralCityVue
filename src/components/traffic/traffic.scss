@@ -1,4 +1,4 @@
-@import "../optionsPanel.scss";
+@use "../optionsPanel.scss" as *;
 
 .option-panel{
   p{

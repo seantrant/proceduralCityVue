@@ -113,7 +113,7 @@ export default {
 
 <!-- reuse shared option-panel styles -->
 <style scoped lang="scss">
-@import "./optionsPanel.scss";
+@use "./optionsPanel.scss" as *;
 
 .option-panel{
   ul{

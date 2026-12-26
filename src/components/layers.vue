@@ -95,7 +95,7 @@ export default {
 </script>
 
 <style scoped lang="scss">
-@import "./optionsPanel.scss";
+@use "./optionsPanel.scss" as *;
 
 .option-panel{
   ul{
